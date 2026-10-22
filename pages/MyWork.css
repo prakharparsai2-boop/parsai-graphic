@@ -181,6 +181,14 @@
   animation-delay: 0.8s;
 }
 
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
 /* =========================================
    NEW TABS AND VIDEO GRID STYLES
    ========================================= */
@@ -433,5 +441,157 @@
   .slider-controler .custom-pagination {
     max-width: 140px;
     gap: 6px;
+  }
+}
+
+/* =========================================
+   THUMBNAIL / CLICK-TO-PLAY
+   ========================================= */
+
+.video-thumbnail {
+  position: absolute;
+  inset: 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.video-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  display: block;
+}
+
+.video-thumbnail:hover img {
+  transform: scale(1.06);
+}
+
+.play-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.38);
+  transition: background 0.3s ease;
+}
+
+.video-thumbnail:hover .play-overlay {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.play-btn {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 4px;
+  /* optical center for play icon */
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.video-thumbnail:hover .play-btn {
+  background: rgba(255, 255, 255, 0.22);
+  border-color: white;
+  transform: scale(1.14);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* =========================================
+   DESKTOP vs MOBILE CAROUSEL VISIBILITY
+   ========================================= */
+
+/* Desktop default: show coverflow, hide single-view */
+.desktop-carousel {
+  display: block;
+}
+
+.mobile-single-view {
+  display: none;
+}
+
+/* Mobile: flip visibility */
+@media (max-width: 768px) {
+  .desktop-carousel {
+    display: none;
+  }
+
+  .mobile-single-view {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.75rem;
+    padding: 0 1rem;
+  }
+
+  .mobile-video-wrapper {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  /* Mobile play button slightly smaller */
+  .mobile-single-view .play-btn {
+    width: 58px;
+    height: 58px;
+  }
+
+  /* ── Mobile nav controls ── */
+  .mobile-nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .mobile-nav-controls .slider-arrow {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted, #ccc);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .mobile-nav-controls .slider-arrow:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.15);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .mobile-nav-controls .slider-arrow:disabled {
+    opacity: 0.25;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .mobile-counter {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    color: var(--text-muted, #aaa);
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    min-width: 52px;
+    text-align: center;
+    user-select: none;
   }
 }
