@@ -76,9 +76,17 @@ const Hero: React.FC = () => {
                 I create visual stories that engage and inspire.
               </p>
 
-              <div className="anim-intro-item" style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
-                <MarqueeButton />
-                <WorkButton text="My Work" to="/work" />
+              <div className="hero-cta-stack anim-intro-item">
+                <div className="hero-cta-row">
+                  <MarqueeButton />
+                  <WorkButton text="My Work" to="/work" />
+                </div>
+                <WorkButton
+                  text="Self-Initiated Films"
+                  to="/self-initiated-films"
+                  className="work-btn-wide"
+                  fullWidth
+                />
               </div>
             </div>
 

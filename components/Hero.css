@@ -193,6 +193,21 @@
   max-width: 28rem;
 }
 
+/* CTA Buttons Stack */
+.hero-cta-stack {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  max-width: 100%;
+}
+
+.hero-cta-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
 /* Spacer (Hidden on mobile) */
 .hero-spacer {
   display: none;

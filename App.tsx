@@ -15,6 +15,7 @@ import Home from "./pages/Home";
 import About from "./pages/About";
 import ServicesPage from "./pages/Services";
 import MyWork from "./pages/MyWork";
+import SelfInitiatedFilms from "./pages/SelfInitiatedFilms";
 import ProjectDetail from "./pages/ProjectDetail";
 import ContactPage from "./pages/ContactPage";
 
@@ -127,6 +128,10 @@ const App: React.FC = () => {
               <Route path="/about" element={<About />} />
               <Route path="/services" element={<ServicesPage />} />
               <Route path="/work" element={<MyWork />} />
+              <Route
+                path="/self-initiated-films"
+                element={<SelfInitiatedFilms />}
+              />
               <Route path="/work/:slug" element={<ProjectDetail />} />
               <Route path="/contact" element={<ContactPage />} />
             </Routes>
