@@ -1,0 +1,132 @@
+/* =========================================================================
+   Home.css  —  design tokens + shared primitives for the redesigned homepage.
+   Everything is scoped under `.hp` (set in Home.tsx) and every class is
+   prefixed `hp-`, so nothing here can leak into other pages.
+   ========================================================================= */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap");
+
+.hp {
+  /* Palette — a reference-monitor blue, a tally-light red, a timecode amber */
+  --hp-bg: #0a0f2c;
+  --hp-bg-raised: #111946;
+  --hp-bg-deep: #070b20;
+  --hp-text: #f2f4fb;
+  --hp-muted: #a7afd0;
+  --hp-line: rgba(190, 203, 255, 0.16);
+  --hp-line-strong: rgba(190, 203, 255, 0.36);
+  --hp-red: #ff4b3e;
+  --hp-amber: #ffc93c;
+  --hp-paper: #eceff7;
+  --hp-paper-ink: #0a0f2c;
+  --hp-paper-muted: #46507d;
+  --hp-paper-line: rgba(10, 15, 44, 0.16);
+
+  /* Type */
+  --hp-font-display: "Bricolage Grotesque", "Syne", system-ui, sans-serif;
+  --hp-font-body: "Instrument Sans", "Inter", system-ui, sans-serif;
+
+  /* Layout — gutters match the existing Navbar (1.5 / 3 / 4rem) */
+  --hp-gutter: 1.5rem;
+  --hp-max: 1600px;
+  --hp-radius: 6px;
+  --hp-radius-lg: 10px;
+
+  /* Section marker (flag) colours; light sections override these */
+  --hp-flag-bg: var(--hp-amber);
+  --hp-flag-fg: var(--hp-bg);
+
+  font-family: var(--hp-font-body);
+  color: var(--hp-text);
+  background-color: var(--hp-bg);
+}
+
+@media (min-width: 768px) {
+  .hp {
+    --hp-gutter: 3rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hp {
+    --hp-gutter: 4rem;
+  }
+}
+
+.hp *,
+.hp *::before,
+.hp *::after {
+  box-sizing: border-box;
+}
+
+/* Shared content width */
+.hp-wrap {
+  width: 100%;
+  max-width: var(--hp-max);
+  margin-inline: auto;
+  padding-inline: var(--hp-gutter);
+}
+
+/* Visible keyboard focus everywhere on the homepage */
+.hp a:focus-visible,
+.hp button:focus-visible {
+  outline: 2px solid var(--hp-amber);
+  outline-offset: 3px;
+}
+
+/* -------------------------------------------------------------------------
+   Timeline ruler + marker flag.
+   Used as the section header device: the flag names the section, the ruler
+   is the track it sits on.
+   ------------------------------------------------------------------------- */
+.hp-ruler {
+  --tick: var(--hp-line-strong);
+  position: relative;
+  height: 36px;
+  margin-bottom: clamp(1.75rem, 4vw, 3rem);
+  background:
+    linear-gradient(var(--tick), var(--tick)) left bottom / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 12px)
+      left bottom / 100% 5px no-repeat,
+    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 96px)
+      left bottom / 100% 12px no-repeat;
+}
+
+.hp-flag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 0.75rem;
+  background: var(--hp-flag-bg);
+  color: var(--hp-flag-fg);
+  font-family: var(--hp-font-body);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* The stem that plants the flag on the ruler */
+.hp-flag::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 1px;
+  height: 12px;
+  background: var(--hp-flag-bg);
+}
+
+/* Section headings share one voice */
+.hp-heading {
+  margin: 0;
+  font-family: var(--hp-font-display);
+  font-weight: 700;
+  font-size: clamp(2.25rem, 4.6vw, 4.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}

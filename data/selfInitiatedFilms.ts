@@ -1,101 +1,106 @@
-export type FilmCategory =
-  | "Short Films"
-  | "Visual Essays"
-  | "Experimental"
-  | "3D & Motion";
+// ============================================================================
+//   MY SELF-INITIATED FILMS — EASY EDIT FILE (NO CODING NEEDED)
+// ============================================================================
+//
+//   HOW TO ADD A NEW FILM:
+//   1. Copy ONE block below — from the opening  {  to the closing  },
+//   2. Paste it right below the last film (before the final  ];  ).
+//   3. Edit the text inside the quotes " ".
+//   4. For youtubeId, replace "REPLACE ME" with your YouTube video ID.
+//      Example:
+//        If your link is:  https://www.youtube.com/watch?v=abc123XYZ
+//        Your video ID is: abc123XYZ
+//        So write:         youtubeId: "abc123XYZ",
+//
+//   Template block you can copy & paste:
+//   {
+//     title: "Your Film Title",
+//     youtubeId: "REPLACE ME",
+//     duration: "02:14", // Optional — remove this line if not needed
+//   },
+//
+// ============================================================================
 
-export type FilmStatus = "Coming Soon" | "In Production" | "Released";
+/**
+ * Hero banner background video (autoplays, loops continuously, muted).
+ * Currently reuses your existing Vimeo showreel ("1233713723").
+ * Swap to `youtubeId: "YOUR_ID"` anytime if you want a YouTube banner loop.
+ */
+export const bannerVideo: BannerVideoConfig = {
+  youtubeId: "2nfvVsVtpeA",
+};
+
+const MY_FILMS: SimpleFilmEntry[] = [
+  // ── Copy from { to }, to add another film ──
+  {
+    title: "ParSai Graphics - Chapter One (2026)",
+    youtubeId: "iqjosq0nYbY",
+  },
+  {
+    title: "Three Minds, Zero Coordination",
+    youtubeId: "u9xxp1PugPc",
+  },
+  {
+    title: "The Past Is Already Written.",
+    youtubeId: "x82gtsuvy2o",
+  },
+  {
+    title: "Two Sides of the Same Podcaster",
+    youtubeId: "crqEPw1l-Bo",
+  },
+  {
+    title: "Silance before something",
+    youtubeId: "lTuuhB1OVrg",
+  },
+  {
+    title: "Cinematic Visuals ",
+    youtubeId: "oMqcow3Lp3Y",
+  },
+  {
+    title: "Just Vibing Differently.",
+    youtubeId: "CDVopOh892s",
+  },
+  {
+    title: "Playing With Reality.",
+    youtubeId: "CB-FDOoYtWk",
+  },
+
+];
+
+// ============================================================================
+//   STOP — DO NOT EDIT BELOW THIS LINE
+//   This automatically formats your list above for the website.
+// ============================================================================
+
+export interface BannerVideoConfig {
+  youtubeId?: string;
+  vimeoId?: string;
+}
+
+interface SimpleFilmEntry {
+  title: string;
+  youtubeId: string;
+  duration?: string;
+}
 
 export interface SelfInitiatedFilm {
   id: string;
-  index: string;
   title: string;
-  category: FilmCategory;
-  year: string;
-  duration: string;
-  aspectRatio: "16:9" | "2.39:1" | "9:16";
-  status: FilmStatus;
-  description: string;
-  tools: string[];
-  featured?: boolean;
-  /**
-   * Drop in a YouTube video ID (e.g. "dQw4w9WgXcQ") or Vimeo ID (e.g. "1165999002")
-   * to activate the click-to-play video player for this film.
-   */
-  youtubeId?: string;
-  vimeoId?: string;
-  /**
-   * Optional custom thumbnail path in /public (e.g. "/my-film-poster.jpg").
-   * If omitted and youtubeId is set, YouTube's hqdefault thumbnail is used automatically.
-   */
-  thumbnail?: string;
+  youtubeId: string;
+  duration?: string;
 }
 
-export const filmCategories: ("All" | FilmCategory)[] = [
-  "All",
-  "Short Films",
-  "Visual Essays",
-  "Experimental",
-  "3D & Motion",
-];
+const isRealYoutubeId = (value?: string): boolean => {
+  if (!value) return false;
+  const trimmed = value.trim();
+  return trimmed.length > 0 && trimmed.toUpperCase() !== "REPLACE ME";
+};
 
-/**
- * Replace these slots with your personal films and creative experiments.
- * Adding a `youtubeId` or `vimeoId` automatically turns the card into a
- * click-to-play video player matching the My Work showcase.
- */
-export const selfInitiatedFilms: SelfInitiatedFilm[] = [
-  {
-    id: "film-01",
-    index: "01",
-    title: "Untitled Short Film",
-    category: "Short Films",
-    year: "2026",
-    duration: "TBA",
-    aspectRatio: "2.39:1",
-    status: "In Production",
-    featured: true,
-    description:
-      "A dedicated showcase space for my flagship personal film — driven by mood, sound design, and pacing without a client brief.",
-    tools: ["DaVinci Resolve", "Color Grading", "Sound Design"],
-  },
-  {
-    id: "film-02",
-    index: "02",
-    title: "Visual Essay Slot",
-    category: "Visual Essays",
-    year: "2026",
-    duration: "TBA",
-    aspectRatio: "16:9",
-    status: "Coming Soon",
-    description:
-      "Personal narrative studies exploring rhythm, visual metaphors, and storytelling structure.",
-    tools: ["Premiere Pro", "After Effects"],
-  },
-  {
-    id: "film-03",
-    index: "03",
-    title: "Motion & Edit Experiment",
-    category: "Experimental",
-    year: "2026",
-    duration: "TBA",
-    aspectRatio: "16:9",
-    status: "Coming Soon",
-    description:
-      "Unfiltered experiments testing new transitions, kinetic typography, match cuts, and audio-reactive pacing.",
-    tools: ["After Effects", "DaVinci Resolve"],
-  },
-  {
-    id: "film-04",
-    index: "04",
-    title: "3D Lookdev Study",
-    category: "3D & Motion",
-    year: "2026",
-    duration: "TBA",
-    aspectRatio: "16:9",
-    status: "Coming Soon",
-    description:
-      "Independent 3D lighting, camera movement, and simulation tests crafted in my spare time.",
-    tools: ["Blender", "DaVinci Resolve"],
-  },
-];
+export const selfInitiatedFilms: SelfInitiatedFilm[] = MY_FILMS.filter((film) =>
+  isRealYoutubeId(film.youtubeId),
+).map((film, idx) => ({
+  id: `film-${idx + 1}`,
+  title: film.title,
+  youtubeId: film.youtubeId.trim(),
+  duration: film.duration,
+}));

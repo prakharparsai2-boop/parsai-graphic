@@ -1,0 +1,138 @@
+/* =========================================================================
+   Services — a ledger on a light "paper" panel. The one light section on the
+   page: it separates the showreel from the process and keeps the rhythm.
+   ========================================================================= */
+
+.hp-services {
+  /* Re-point the shared ruler/flag tokens for a light surface */
+  --hp-line-strong: rgba(10, 15, 44, 0.36);
+  --hp-flag-bg: var(--hp-paper-ink);
+  --hp-flag-fg: #fff;
+
+  position: relative;
+  padding: clamp(4rem, 9vw, 8rem) 0;
+  background-color: var(--hp-paper);
+  color: var(--hp-paper-ink);
+}
+
+.hp-services__head {
+  display: grid;
+  gap: 1.5rem;
+  align-items: end;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.hp-services__title {
+  max-width: 16ch;
+}
+
+.hp-services__intro {
+  margin: 0;
+  max-width: 46ch;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--hp-paper-muted);
+}
+
+/* ---- Ledger ------------------------------------------------------------ */
+.hp-services__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hp-svc {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr);
+  column-gap: 1.25rem;
+  row-gap: 0.5rem;
+  align-items: start;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--hp-paper-line);
+  transition: background-color 0.2s ease;
+}
+
+.hp-svc:last-child {
+  border-bottom: 1px solid var(--hp-paper-line);
+}
+
+.hp-svc__chip {
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1.5px solid var(--svc);
+  border-radius: var(--hp-radius);
+  color: var(--svc);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.hp-svc__icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.hp-svc__title {
+  margin: 0;
+  font-family: var(--hp-font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.hp-svc__text {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--hp-paper-muted);
+}
+
+@media (hover: hover) {
+  .hp-svc:hover {
+    background-color: rgba(10, 15, 44, 0.04);
+  }
+
+  .hp-svc:hover .hp-svc__chip {
+    background-color: var(--svc);
+    color: #fff;
+  }
+}
+
+/* ---- Wider layouts ------------------------------------------------------ */
+@media (min-width: 900px) {
+  .hp-services__head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: 4rem;
+  }
+
+  .hp-svc {
+    grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.25fr);
+    column-gap: 2.5rem;
+    align-items: center;
+    padding: 2.25rem 0.5rem;
+  }
+
+  .hp-svc__chip {
+    grid-row: auto;
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .hp-svc__icon {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-svc,
+  .hp-svc__chip {
+    transition: none;
+  }
+}

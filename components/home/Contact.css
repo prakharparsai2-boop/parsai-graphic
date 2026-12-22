@@ -1,0 +1,176 @@
+/* =========================================================================
+   Contact — the closing call to action. A solid tally-red slate; the
+   physics tags (Matter.js) still fall and can be dragged.
+   Ink text on red is used throughout: it passes contrast where white would not.
+   ========================================================================= */
+
+.hp-contact {
+  padding: clamp(4rem, 8vw, 7rem) 0 clamp(7rem, 14vw, 11rem);
+}
+
+/* Physics boundary */
+.hp-contact__card {
+  position: relative;
+  width: 100%;
+  min-height: 22rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* contains the falling tags */
+  border-radius: var(--hp-radius-lg);
+  background-color: var(--hp-red);
+  color: var(--hp-bg);
+  user-select: none;
+  cursor: default;
+}
+
+/* Sits behind the tags; clicks fall through to the physics layer */
+.hp-contact__layer {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  max-width: 40rem;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  pointer-events: none;
+}
+
+.hp-contact__title {
+  margin: 0;
+  font-family: var(--hp-font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.hp-contact__text {
+  margin: 0;
+  max-width: 32rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.hp-contact__cta {
+  pointer-events: auto; /* re-enable clicks on the button only */
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.5rem;
+  border-radius: 9999px;
+  background-color: var(--hp-bg);
+  color: #fff;
+  font-weight: 700;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.hp-contact__cta:hover {
+  transform: translateY(-2px);
+}
+
+.hp-contact__cta:focus-visible {
+  outline-color: var(--hp-bg);
+  outline-offset: 4px;
+}
+
+.hp-contact__cta-icon {
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: var(--hp-red);
+  color: var(--hp-bg);
+  transition: transform 0.25s ease;
+}
+
+.hp-contact__cta:hover .hp-contact__cta-icon {
+  transform: rotate(-45deg);
+}
+
+/* ---- Physics tags ------------------------------------------------------- */
+.hp-tag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 20;
+  padding: 0.8rem 1.4rem;
+  border-radius: 8px;
+  font-family: var(--hp-font-body);
+  font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  will-change: transform;
+  transform-origin: center center;
+  opacity: 0;
+  box-shadow: 0 2px 0 rgba(10, 15, 44, 0.35);
+  transition: opacity 0.3s ease;
+}
+
+/* Measured off-screen before Matter.js takes over */
+.hp-tag.is-measuring {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hp-tag.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.hp-tag:active {
+  cursor: grabbing;
+  z-index: 100;
+  box-shadow: 0 10px 24px rgba(10, 15, 44, 0.45);
+}
+
+.hp-tag--dark {
+  background-color: var(--hp-bg);
+  color: #fff;
+}
+
+.hp-tag--orange {
+  background-color: var(--hp-amber);
+  color: var(--hp-bg);
+}
+
+.hp-tag--light {
+  background-color: var(--hp-paper);
+  color: var(--hp-bg);
+}
+
+@media (max-width: 640px) {
+  .hp-contact__card {
+    min-height: 20rem;
+  }
+
+  .hp-contact__layer {
+    padding: 2rem 1.25rem;
+  }
+
+  .hp-tag {
+    padding: 0.6rem 1.1rem;
+    font-size: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp-contact__cta,
+  .hp-contact__cta-icon,
+  .hp-tag {
+    transition: none;
+  }
+}
