@@ -49,11 +49,11 @@ const MY_FILMS: SimpleFilmEntry[] = [
     youtubeId: "crqEPw1l-Bo",
   },
   {
-    title: "Silance before something",
+    title: "Silance before something.",
     youtubeId: "lTuuhB1OVrg",
   },
   {
-    title: "Cinematic Visuals ",
+    title: "Cinematic Visuals.",
     youtubeId: "oMqcow3Lp3Y",
   },
   {

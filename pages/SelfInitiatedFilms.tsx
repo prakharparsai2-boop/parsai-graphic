@@ -140,7 +140,7 @@ const SelfInitiatedFilms: React.FC = () => {
 
   return (
     <div className="sif-page">
-      {/* ── 1. Full-Width 16:9 Hero Banner Video ── */}
+      {/* ── 1. Full-Width 16:9 Hero Banners Video ── */}
       <section className="sif-banner" aria-label="Self-Initiated Films Banner">
         {bannerEmbedUrl && (
           <div className="sif-banner__media" aria-hidden="true">
