@@ -45,7 +45,7 @@ const MY_FILMS: SimpleFilmEntry[] = [
     youtubeId: "x82gtsuvy2o",
   },
   {
-    title: "Two Sides of the Same Podcaster",
+    title: "Two Sides of the Same Podcaster.",
     youtubeId: "crqEPw1l-Bo",
   },
   {
